@@ -1,0 +1,16 @@
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      nodejs: 20
+    commands:
+      - npm install
+  build:
+    commands:
+      - npm run build
+      - chmod +x scripts/restart_nginx.sh
+artifacts:
+  files:
+    - 'dist/**/*'
+    - 'scripts/**/*'
+    - appspec.yml
